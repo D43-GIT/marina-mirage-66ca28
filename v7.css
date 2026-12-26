@@ -97,3 +97,10 @@ footer{padding:32px 20px 40px}
 /* sections melt into each other */
 .work,.how{background:linear-gradient(180deg,var(--bg),var(--bg2) 160px,var(--bg2) calc(100% - 160px),var(--bg))}
 @media(max-width:760px){.row>.fc{width:72vw}.ideas-stage{margin-inline:calc(50% - 50vw)}.row{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
+
+/* three finished homes: one even row at every size */
+.work .projects{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.work .project{padding:6px 8px;font-size:16px}}
+/* upright films keep their own shape in the player, with no black bars */
+#big.u{width:min(100%,calc((100dvh - 180px)*9/16));height:auto;max-height:none;aspect-ratio:9/16}
+@media(max-height:520px) and (orientation:landscape){#big.u{width:calc((100dvh - 12px)*9/16)}}

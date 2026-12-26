@@ -71,10 +71,12 @@ const rowHTML = (id, pic, name, small, line) => `<li class="pl-row" data-i="${id
   <div class="pl-step"><button type="button" class="pl-less" aria-label="One less: ${name}">${MINUS}</button><output aria-label="How many: ${name}">0</output><button type="button" class="pl-more" aria-label="One more: ${name}">${PLUS}</button></div>
 </li>`;
 
-const shot = {main: 'mm-hero-water', home: 'mm-idea-home', moment: 'mm-up-water', cut: 'mm-up-day'};
+/* finished 86 Hedges Avenue films, each close to the length on sale */
+const shot = {main: 'hedges-full', home: '86-hedges-reel1', moment: '86-hedges-short-clean', cut: '86-hedges-10s'};
+const stillOf = {main: 'h86-front', home: 't-86-hedges-reel1'}, upSample = id => id !== 'main';
 const sample = i => i.id === 'carousel'
-  ? `<span class="art art-stack k-media guard" aria-hidden="true"><span class="strip">${['mm-idea-village', 'mm-idea-rooftop', 'mm-idea-arrival', 'mm-idea-home', 'mm-idea-village'].map(n => `<img src="m/${n}-s.webp" alt="" loading="lazy">`).join('')}</span></span>`
-  : `<button type="button" class="art k-media ${i.id === 'moment' || i.id === 'cut' ? 'up' : 'wd'} guard" data-s="${i.id}" aria-label="Watch a sample: ${i.name}"><span class="scr"><img src="m/${shot[i.id]}${i.id === 'moment' || i.id === 'cut' ? '' : '-s'}.webp" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"></span><span class="smp">Sample</span></span></button>`;
+  ? `<span class="art art-stack k-media guard" aria-hidden="true"><span class="strip">${['86-post-front', '86-post-pool'].map(n => `<img src="m/${n}.webp" alt="" loading="lazy">`).join('')}</span></span>`
+  : `<button type="button" class="art k-media ${upSample(i.id) ? 'up' : 'wd'} guard" data-s="${i.id}" aria-label="Watch a sample: ${i.name}"><span class="scr"><img src="m/${stillOf[i.id] || shot[i.id]}.webp" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><span class="play"></span><span class="smp">Sample</span></span></button>`;
 const packRow = (p, i) => { const n = p.items[i.id] || 0; return `<span class="pl-li${n ? '' : ' none'}"><b>${n || 'No'}</b> ${i.id === 'cut' ? (n === 1 ? 'short clip' : 'short clips') : n === 1 ? i.name.toLowerCase() : plural[i.id]}</span>`; };
 
 root.innerHTML = `<div class="pl-wrap">
@@ -152,7 +154,7 @@ const MM = window.MM;
 if (MM) all('.art[data-s]').forEach(b => {
   const i = item(b.dataset.s), n = shot[i.id], tall = b.classList.contains('up');
   MM.clip(el('video', b), n);
-  b.onclick = () => MM.openFilm(n, tall, `${i.name}: a sample from your pictures.`);
+  b.onclick = () => MM.openFilm(n, tall, `${i.name}: a sample, made for 86 Hedges Avenue.`);
 });
 
 const tray = el('.pl-tray'), pop = el('.pl-pop'), build = el('.pl-build'), own = el('.pl-own'), mix = el('.pl-mix-btn');

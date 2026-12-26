@@ -18,9 +18,6 @@ const projects = [ /* finished films of other homes. u = upright. pre = the smal
   {t: '86 Hedges Avenue', s: 'Made for Kollosche.', items: [
     {id: 'hedges-full', t: 'Whole film', k: '1 min 22', pic: 'h86-front'}, {id: 'h86-beach', t: 'The beach'}, {id: 'h86-inside', t: 'Inside'},
     {id: 'h86-terrace', t: 'Up top'}, {id: '86-hedges-reel1', t: 'Daytime', u: 1, pic: 't-86-hedges-reel1'}, {id: '86-hedges-reel2-evening', t: 'Evening', u: 1, pic: 't-86-hedges-reel2-evening'}]},
-  {t: '111 Hedges Avenue', s: 'Made for Kollosche.', items: [
-    {id: '111-hedges-reel', t: 'Whole film', k: '24 seconds', u: 1, pic: 't-111-hedges-reel'}, {id: 'h111-dunes', src: '111-hedges-reel', from: 1.3, to: 3.5, t: 'From the dunes', u: 1}, {id: 'h111-beach', src: '111-hedges-reel', from: 5.1, to: 8, t: 'To the beach', u: 1},
-    {id: 'h111-pool', src: '111-hedges-reel', from: 12.35, to: 15.9, t: 'The pool', u: 1}, {id: 'h111-inside', src: '111-hedges-reel', from: 17, to: 20.1, t: 'Inside', u: 1}, {id: 'h111-morning', src: '111-hedges-reel', from: 20.15, to: 24.1, t: 'Morning', u: 1}]},
   {t: '18 Maureen Court', s: 'Made for Kollosche.', items: [
     {id: '18-maureen-full', t: 'Whole film', k: '49 seconds', pic: 't-18-maureen-full'}, {id: 'mc-morning', t: 'Morning'}, {id: 'mc-terrace', t: 'Outside'},
     {id: 'mc-above', t: 'From above'}, {id: 'mc-sunset', t: 'Upstairs'}, {id: 'mc-water', t: 'The water'}]},
@@ -30,7 +27,6 @@ const projects = [ /* finished films of other homes. u = upright. pre = the smal
 ];
 const uprights = [
   {id: 'mm-up-water', t: 'Marina Mirage', s: 'An idea: arriving by water'},
-  {id: '111-hedges-reel', t: '111 Hedges Avenue', s: 'Made for Kollosche'},
   {id: '86-hedges-short-clean', t: '86 Hedges Avenue', s: 'Made for Kollosche, 15 seconds'},
   {id: 'villa-tamborine-reel1', t: 'Villa Tamborine', s: 'A real house'},
   {id: 'mm-up-day', t: 'Marina Mirage', s: 'An idea: coffee by the water'},
